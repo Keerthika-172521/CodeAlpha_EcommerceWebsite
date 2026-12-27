@@ -61,13 +61,13 @@ This is an educational project. Checkout demonstrates order processing; it does 
 
 ## Screenshots
 
-### Homepage
+### Cart
 ![Cart](screenshots/Cart.png.png)
 
-### Product Details
+### Checkout
 ![Checkout](screenshots/Checkout.png.png)
 
-### Shopping Cart
+### Homepage
 ![Homepage](screenshots/Homepage.png.png)
 
 ### Login Page
@@ -76,5 +76,5 @@ This is an educational project. Checkout demonstrates order processing; it does 
 ### Order Confirmation
 ![Order Confirmation](screenshots/Order_Confirmation.png.png)
 
-### Admin Dashboard
+### Product Details
 ![Product Details](screenshots/Products.png.png)
