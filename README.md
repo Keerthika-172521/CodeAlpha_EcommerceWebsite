@@ -58,3 +58,23 @@ Zyv​​ro is a basic e-commerce web application developed as part of the CodeA
 
 ## Note
 This is an educational project. Checkout demonstrates order processing; it does not include a real payment gateway.
+
+## Screenshots
+
+### Homepage
+![Cart](screenshots/cart.png.png)
+
+### Product Details
+![Checkout](screenshots/Checkout.png.png)
+
+### Shopping Cart
+![Homepage](screenshots/Homepage.png.png)
+
+### Login Page
+![Login Page](screenshots/Login.png.png)
+
+### Order Confirmation
+![Order Confirmation](screenshots/Order_Confirmation.png.png)
+
+### Admin Dashboard
+![Product Details](screenshots/Products.png.png)
