@@ -62,7 +62,7 @@ This is an educational project. Checkout demonstrates order processing; it does 
 ## Screenshots
 
 ### Homepage
-![Cart](screenshots/cart.png.png)
+![Cart](screenshots/Cart.png.png)
 
 ### Product Details
 ![Checkout](screenshots/Checkout.png.png)
