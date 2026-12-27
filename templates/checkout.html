@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout | Zyv​​ro</title>
+</head>
+<body>
+
+<h1>Checkout</h1>
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Delivery Address</label>
+    <textarea name="address" required></textarea>
+
+    <button type="submit">Place Order</button>
+</form>
+
+</body>
+</html>
