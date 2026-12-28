@@ -1,0 +1,32 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card auth-card">
+    <h1>Edit Your Post</h1>
+    <p class="subtitle">Make changes to your publication.</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Caption</label>
+        <textarea name="content"
+                  placeholder="What's on your mind?">{{ post.content }}</textarea>
+
+        {% if post.image %}
+            <p>Current image:</p>
+            <img src="{{ post.image.url }}"
+                 alt="Current post image"
+                 class="post-image">
+        {% endif %}
+
+        <label>Change image (optional)</label>
+        <input type="file" name="image" accept="image/*">
+
+        <button type="submit">Save Changes</button>
+        <a href="{% url 'home' %}">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}

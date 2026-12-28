@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Your community, your space.</h1>
+<p class="subtitle">Share what's on your mind with Connectly.</p>
+
+{% if user.is_authenticated %}
+<div class="card">
+    <h3>Create a post</h3>
+    <div class="card">
+    <h3>Create a post</h3>
+
+    <form method="post"
+          action="{% url 'create_post' %}"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <textarea name="content"
+                  placeholder="What's happening?"
+                  ></textarea>
+
+        <label for="post-image">Add a photo</label>
+        <input type="file"
+               id="post-image"
+               name="image"
+               accept="image/*">
+
+        <button type="submit">Publish Post</button>
+
+    </form>
+</div>
+{% else %}
+<div class="card">
+    <p>Join Connectly to share posts and interact with others.</p>
+    <a href="{% url 'signup' %}">Create an account</a>
+</div>
+{% endif %}
+
+<h2>Community Feed</h2>
+
+{% for post in posts %}
+{% if user == post.user %}
+    <a href="{% url 'edit_post' post.id %}">
+        <button type="button">Edit Post</button>
+    </a>
+{% endif %}
+<div class="card">
+    <h3>
+        <a href="{% url 'profile' post.user.username %}">
+            @{{ post.user.username }}
+        </a>
+    </h3>
+    <p>{{ post.content|linebreaksbr }}</p>
+    {% if post.image %}
+        <img src="{{ post.image.url }}"
+             alt="Post image"
+            class="post-image">
+    {% endif %}
+    <small>{{ post.created_at|date:"M d, Y H:i" }}</small>
+
+    <p>{{ post.likes.count }} Likes · {{ post.comments.count }} Comments</p>
+
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'toggle_like' post.id %}" class="inline">
+        {% csrf_token %}
+        <button type="submit">
+            {% if post.id in liked_posts %}Unlike{% else %}Like{% endif %}
+        </button>
+    </form>
+
+    {% if post.user == user %}
+    <form method="post" action="{% url 'delete_post' post.id %}" class="inline">
+        {% csrf_token %}
+        <button type="submit" class="danger">Delete</button>
+    </form>
+    {% endif %}
+
+    <form method="post" action="{% url 'add_comment' post.id %}">
+        {% csrf_token %}
+        <input type="text" name="content" placeholder="Write a comment..." required>
+        <button type="submit">Comment</button>
+    </form>
+    {% endif %}
+
+    {% for comment in post.comments.all %}
+    <p class="comment">
+        <strong>@{{ comment.user.username }}</strong>:
+        {{ comment.content }}
+    </p>
+    {% empty %}
+    <p class="muted">No comments yet.</p>
+    {% endfor %}
+</div>
+{% empty %}
+<p>No posts yet. Be the first to share something!</p>
+{% endfor %}
+
+{% endblock %}

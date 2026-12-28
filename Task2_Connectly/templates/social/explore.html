@@ -1,0 +1,62 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Discover People</h1>
+<p class="subtitle">Find people and connect with your community.</p>
+
+<div class="card">
+    <form method="GET" action="{% url 'explore' %}">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search by username..."
+            value="{{ query }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<h2>People on Connectly</h2>
+
+{% for person in users %}
+
+<div class="card user-card">
+
+    <div class="user-info">
+
+        {% if person.profile.profile_picture %}
+            <img
+                src="{{ person.profile.profile_picture.url }}"
+                class="user-avatar"
+                alt="Profile picture"
+            >
+        {% else %}
+            <div class="user-avatar-placeholder">
+                {{ person.username|first|upper }}
+            </div>
+        {% endif %}
+
+        <div>
+            <h3>@{{ person.username }}</h3>
+            <p>{{ person.profile.bio|default:"Connect with me on Connectly!" }}</p>
+        </div>
+
+    </div>
+
+    <a href="{% url 'profile' person.username %}">
+        <button type="button">View Profile</button>
+    </a>
+
+</div>
+
+{% empty %}
+
+<div class="card">
+    <p>No users found. Try another username.</p>
+</div>
+
+{% endfor %}
+
+{% endblock %}
